@@ -208,6 +208,31 @@
       .link-card { min-height: 105px; }
       footer { align-items: flex-start; flex-direction: column; margin-top: 70px; gap: 8px; }
     }
+    #guides-title { font-size: clamp(1.45rem, 3.3vw, 2.85rem); word-break: keep-all; line-height: 1.45; }
+    #guides .section-note { flex: none; color: #526961; }
+    .guide-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+    .guide-list a { display: grid; height: 100%; grid-template-columns: 1fr auto; grid-template-rows: auto 1fr auto; padding: 22px 24px; background: var(--cream); border: 1px solid var(--line); border-radius: 20px; text-decoration: none; transition: background .2s, border-color .2s; }
+    .guide-list svg { width: 42px; height: 42px; padding: 7px; border-radius: 50%; background: var(--lime); fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linejoin: round; stroke-linecap: round; }
+    .guide-list li:nth-child(3n+2) svg { background: var(--blue); }
+    .guide-list li:nth-child(3n) svg { background: #ffc7ac; }
+    .guide-list span { color: var(--green); font-size: 1.35rem; }
+    .guide-list strong { grid-column: 1/-1; align-self: end; margin: 18px 0 6px; font: 500 clamp(1.35rem,2vw,1.65rem)/1.15 var(--serif); text-wrap: balance; }
+    .guide-list small { grid-column: 1/-1; color: #526961; font-size: .78rem; line-height: 1.6; }
+    .guide-list a:is(:hover,:focus-visible) { background: #f3f8da; border-color: var(--green); }
+    .guide-list a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+    .nav { flex-wrap: wrap; }
+    @media (max-width: 950px) {
+      .guide-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      #guides .section-top { flex-direction: column; align-items: start; gap: 8px; }
+    }
+    @media (max-width: 650px) {
+      .guide-list { grid-template-columns: 1fr; gap: 10px; }
+      .guide-list a { padding: 18px 14px; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: 12px; }
+      .guide-list svg { grid-area: 1/1/3/2; align-self: center; width: 36px; height: 36px; }
+      .guide-list span { grid-area: 1/3/3/4; align-self: center; }
+      .guide-list strong, .guide-list small { grid-column: 2; }
+      .guide-list strong { font-size: 1.18rem; margin: 0 0 4px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; }
@@ -251,7 +276,7 @@
     <div class="masthead-inner">
       <a class="wordmark" href="#top"><img src="me.png" alt=""><span>HONDA JOURNAL</span></a>
       <nav class="nav" aria-label="ページ内メニュー">
-        <a href="#about">わたし</a><a href="#gallery">旅とグルメ</a><a href="#dream">これから</a><a class="nav-cta" href="#links">リンク ↗</a>
+        <a href="#about">わたし</a><a href="#gallery">旅とグルメ</a><a href="#guides">ガイド</a><a href="#dream">これから</a><a class="nav-cta" href="#links">リンク ↗</a>
       </nav>
     </div>
   </header>
@@ -362,6 +387,89 @@
         <button class="gallery-card card-normal" type="button" data-kind="food" data-caption="グリーンの前菜" aria-label="グリーンの前菜、拡大して見る"><img src="images/food-09-greens.jpg" alt="緑の野菜を並べた前菜" loading="lazy"><span class="gallery-caption"><small>FOOD · 09</small>グリーンの前菜</span></button>
         <button class="gallery-card card-short" type="button" data-kind="food" data-caption="ベリーのデザート" aria-label="ベリーのデザート、拡大して見る"><img src="images/food-10-berry-dessert.jpg" alt="赤いベリーのデザート" loading="lazy"><span class="gallery-caption"><small>FOOD · 10</small>ベリーのデザート</span></button>
       </div>
+    </section>
+
+    <section id="guides" aria-labelledby="guides-title">
+      <div class="section-top">
+        <div><p class="section-label">Restaurant guides</p>
+          <h2 id="guides-title">レストランガイドによる<wbr>評価・格付け</h2>
+        </div>
+        <p class="section-note">各サイトが新しいタブで開きます。</p>
+      </div>
+      <ul class="guide-list">
+        <li>
+          <a href="https://guide.michelin.com/jp/ja" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-star"></use></svg>
+            <span aria-hidden="true">↗</span>
+            <strong>MICHELIN Guide</strong>
+            <small>ミシュラン・ガイド</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://jp.gaultmillau.com/en/search/restaurant?mode=map&amp;bounds=-180%2C-51.37617%2C180%2C69.29499" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-plate"></use></svg>
+            <span aria-hidden="true">↗</span>
+            <strong>Gault&amp;Millau</strong>
+            <small>ゴ・エ・ミヨ</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.relaischateaux.com/us/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-hotel"></use></svg>
+            <span aria-hidden="true">↗</span>
+            <strong>Relais &amp; Châteaux</strong>
+            <small>ルレ・エ・シャトー</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.the50.com/restaurants/best-in-the-world/list/1-50" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-compass"></use></svg>
+            <span aria-hidden="true">↗</span>
+            <strong>The World's 50 Best Restaurants</strong>
+            <small>ワールドベストレストラン</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.the50.com/restaurants/best-in-asia/list/1-50" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-map"></use></svg>
+            <span aria-hidden="true">↗</span>
+            <strong>Asia's 50 Best Restaurants</strong>
+            <small>アジアズベストレストラン</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://lesgrandestablesdumonde.com/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-wine"></use></svg>
+            <span aria-hidden="true">↗</span>
+            <strong>Les Grandes Tables du Monde</strong>
+            <small>レ・グランド・ターブル・デュ・モンド</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.falstaff.com/en/restaurants" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-olive"></use></svg>
+            <span aria-hidden="true">↗</span>
+            <strong>Falstaff</strong>
+            <small>ファルスタッフ</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.laliste.com/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-croissant"></use></svg>
+            <span aria-hidden="true">↗</span>
+            <strong>La Liste</strong>
+            <small>ラ・リスト</small>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.oadlists.com/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 48 48"><use href="#i-pin"></use></svg>
+            <span aria-hidden="true">↗</span>
+            <strong>OAD</strong>
+            <small>Opinionated About Dining</small>
+          </a>
+        </li>
+      </ul>
     </section>
 
     <section id="dream" aria-labelledby="dream-title">
